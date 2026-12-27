@@ -873,5 +873,131 @@ function createReport(config) {
   continueTest(false);
 })();
 </script>
+
+
+<style id="enh-style">
+.enh{margin:18px 0;display:grid;gap:16px}
+.enh-card{border:1px solid var(--line,#ddd);border-radius:20px;padding:20px;background:var(--surface,#fff);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.enh h2{font-size:19px;margin:0 0 14px}
+.enh-hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line,#ddd);box-shadow:0 14px 36px rgba(0,0,0,.14)}
+.enh-hero img{width:100%;height:300px;object-fit:cover;display:block}
+.enh-hero-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(20,12,8,.78))}
+.enh-hero-cap b{font-size:30px;display:block;line-height:1.15}
+.enh-hero-cap span{opacity:.92;font-size:14px}
+.enh-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.enh-tag{padding:6px 12px;border-radius:999px;background:var(--accent,#e86);color:var(--button-text,#fff);font-size:13px;font-weight:700}
+.enh-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.enh-kpi{text-align:center;padding:14px 4px;border-radius:16px;background:var(--inset,rgba(0,0,0,.05))}
+.enh-kpi b{font-size:24px;display:block}
+.enh-kpi span{font-size:12px;color:var(--muted,#888)}
+.enh-donut{display:flex;align-items:center;gap:18px}
+.enh-donut svg{width:128px;height:128px;flex:none;transform:rotate(-90deg)}
+.enh-bar{margin:12px 0}
+.enh-bar-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.enh-track{height:14px;border-radius:999px;background:var(--inset,rgba(0,0,0,.08));overflow:hidden}
+.enh-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent,#e86),#ffb35c)}
+.enh-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.enh-dim{border:1px solid var(--line,#ddd);border-radius:16px;padding:14px}
+.enh-dim b{font-size:15px}.enh-dim .n{float:right;font-size:20px;font-weight:800;color:var(--accent,#e86)}
+.enh-dim p{font-size:13px;line-height:1.65;color:var(--muted,#666);margin:8px 0 0}
+.enh-scene{padding:14px 0;border-top:1px dashed var(--line,#ddd)}
+.enh-scene:first-of-type{border-top:none}
+.enh-scene b{display:block;margin-bottom:5px}
+.enh-scene p,.enh-deep p{font-size:14.5px;line-height:1.8;margin:0;color:var(--text,#333)}
+.enh-plan{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.enh-plan li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.6}
+.enh-plan i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent,#e86);color:var(--button-text,#fff);font-style:normal;font-weight:800;display:grid;place-items:center;font-size:13px}
+@media(max-width:520px){.enh-kpis{grid-template-columns:repeat(2,1fr)}.enh-grid{grid-template-columns:1fr}.enh-hero img{height:240px}}
+</style>
+<script>
+/*ENHANCED-RESULT-V2*/
+(function(){
+const DATA={"kind": "依恋画像", "dimensions": [{"high": "怕失去", "id": "anxiety", "label": "被弃焦虑", "low": "很淡定"}, {"high": "要空间", "id": "avoidance", "label": "回避距离", "low": "想黏着"}, {"high": "直接说", "id": "express", "label": "情绪表达", "low": "憋心里"}, {"high": "很信任", "id": "trust", "label": "安全感", "low": "容易多疑"}, {"high": "想贴贴", "id": "cling", "label": "亲近需求", "low": "很独立"}], "results": [{"id": "secure", "title": "安全依恋型", "descriptor": "爱得稳，也放得开", "quote": "我爱你，但我也完整", "summary": "你在恋爱里很少内耗：想他就说，不安就问，既能亲近也能独处。对方忙的时候你不会脑补八种结局，这份稳定感是很多人求之不得的。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 10, "avoidance": 30, "cling": 50, "express": 80, "trust": 95}}, {"id": "anxious", "title": "焦虑依恋型", "descriptor": "越爱越怕失去", "quote": "他没回消息，我已经想好分手了", "summary": "你对感情的投入度拉满，对方的风吹草动都能牵动你的情绪。不是你作，是你太需要被确认：只要他多回一句、多抱一下，你立刻满血复活。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 95, "avoidance": 10, "cling": 90, "express": 70, "trust": 15}}, {"id": "avoidant", "title": "回避依恋型", "descriptor": "爱我可以，别黏我", "quote": "我需要空间，不是不爱你", "summary": "你珍惜独立和距离，太亲近反而让你想逃。吵架时你想静静，不是不在乎，是你的系统需要先降温。学会说一句“我需要一小时”能救很多误会。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 20, "avoidance": 95, "cling": 10, "express": 20, "trust": 50}}, {"id": "fearful", "title": "恐惧混乱型", "descriptor": "想靠近，又想逃跑", "quote": "他对我好我害怕，他冷淡我更害怕", "summary": "你在亲近和逃避之间反复横跳：他靠近你紧张，他疏远你崩溃。这往往和过去的感情经历有关，慢下来、先疗愈自己，关系才稳得住。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 90, "avoidance": 80, "cling": 60, "express": 30, "trust": 10}}, {"id": "sunny-clingy", "title": "黏人小太阳型", "descriptor": "爱就要贴贴", "quote": "想他就去找他，简单直接", "summary": "你的爱热烈又坦荡，喜欢黏着、分享、报备，但你不怎么内耗——黏是因为喜欢，不是因为害怕。和你谈恋爱像晒太阳，暖和又明亮。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 35, "avoidance": 5, "cling": 95, "express": 90, "trust": 70}}, {"id": "cool-independent", "title": "独立冷静派", "descriptor": "恋爱是锦上添花", "quote": "有你很好，没你我也行", "summary": "你有自己的世界，恋爱不占据全部。你的稳定和边界感很有魅力，但偶尔也要让对方感受到被需要——太独立会让对方觉得可有可无。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 5, "avoidance": 70, "cling": 15, "express": 50, "trust": 85}}, {"id": "tsundere", "title": "嘴硬心软型", "descriptor": "嘴上说没事，心里下暴雨", "quote": "我没生气（气了一整天）", "summary": "你明明很在意，却总把情绪藏起来，等对方自己发现。对方猜不到时你更委屈。把“没事”换成“我有点不开心”，你的恋爱会轻松一半。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 70, "avoidance": 50, "cling": 55, "express": 5, "trust": 35}}, {"id": "hot-cold", "title": "忽冷忽热型", "descriptor": "上头快，下头也快", "quote": "今天超爱，明天想静静", "summary": "你的感情浓度波动很大：热恋时全情投入，冷下来又想抽离。对方常常跟不上你的节奏。先分清是真不爱了，还是只是情绪周期。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 55, "avoidance": 65, "cling": 45, "express": 60, "trust": 40}}, {"id": "radar", "title": "雷达全开型", "descriptor": "他的一举一动都逃不过你", "quote": "你刚才那句话，是什么意思？", "summary": "你对恋爱信号极度敏感：语气变了、回复慢了、表情少了，你全都能察觉。这份细腻让你很会照顾人，但也容易把小事放大成危机。学会先核实再脑补，你会轻松很多。", "profile": {"anxiety": 95, "avoidance": 20, "cling": 80, "express": 60, "trust": 30}}, {"id": "cat", "title": "猫系恋人型", "descriptor": "忽远忽近，撩完就跑", "quote": "别靠太近，也别走太远", "summary": "你像猫一样：开心时黏人撒娇，想独处时谁都别打扰。你的魅力在神秘感，问题是对方常常摸不清你的节奏。提前说清你的需要，关系会稳得多。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 40, "avoidance": 80, "cling": 60, "express": 40, "trust": 60}}, {"id": "sun", "title": "小太阳治愈型", "descriptor": "和你恋爱像晒太阳", "quote": "有我在，别怕", "summary": "你情绪稳定又温暖，能接住对方的脆弱，也敢表达自己的需要。和你在一起的人会慢慢变得更安心。你要做的只是别忘了照顾自己。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 20, "avoidance": 30, "cling": 60, "express": 90, "trust": 90}}, {"id": "ice", "title": "冰山藏火型", "descriptor": "表面冷淡，心里滚烫", "quote": "我没事。真的。", "summary": "你不是不爱，是不说。委屈憋着、想念憋着、吃醋也憋着，最后用一句随便爆发。你的深情值得被看见，试着把心里话说出口一半。 了解自己的依恋模式不是给自己贴标签，而是知道自己在什么时刻最容易不安、又该怎样被安抚。", "profile": {"anxiety": 60, "avoidance": 90, "cling": 50, "express": 10, "trust": 50}}], "interp": {"anxiety": ["他晚回消息你也能稳住，不轻易往坏处想。", "在乎但能自我安抚，偶尔需要一句确认。", "容易怕失去，回复速度和语气都会牵动你。"], "avoidance": ["你不怕亲近，愿意黏在一起分享日常。", "亲近和独处你都想要，节奏需要商量。", "你很需要个人空间，太黏会让你想后退。"], "express": ["心里话多半憋着，靠对方自己领悟。", "重要的话会说，小情绪常先忍一忍。", "有话直说，不让误会过夜发酵。"], "trust": ["容易多疑，需要反复确认才安心。", "基本信任，但关键时刻会想核实。", "安全感很足，不轻易怀疑对方。"], "cling": ["独立派，恋爱也不耽误自己的生活。", "想贴贴也想独处，平衡感不错。", "亲近需求高，陪伴就是你的充电方式。"]}, "scenes": [["他两小时没回消息", "你的第一反应最能暴露依恋模式：是稳住忙自己的，还是开始脑补结局？把不安说成一句具体的请求，比连发追问更有效。"], ["吵架之后", "你更需要先冷静、先道歉，还是立刻说清？提前约好吵架规则：不冷战过夜、不翻旧账、先说感受再说对错。"], ["纪念日与日常", "安全感不只靠大惊喜，日常的回应、报备和兑现小承诺，才是依恋关系里最硬的通货。"]], "plan": ["记录一次不安时刻：触发点是什么", "把一句憋着的话直接说出口", "约好吵架规则：不冷战过夜", "给对方一次明确的夸奖", "留半天完全属于自己", "复盘：哪种回应最让你安心", "把需要写成清单，温和地告诉他"]};const ART_SRC=(document.getElementById('cover-artwork')||{}).src||'';
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function enhance(){
+ const titleEl=document.querySelector('.report-title');
+ if(!titleEl||document.querySelector('.enh'))return;
+ const title=titleEl.textContent.trim();
+ const result=DATA.results.find(r=>r.title===title)||DATA.results[0];
+ const scores={};
+ document.querySelectorAll('.axis').forEach(a=>{
+   const label=a.querySelector('strong')?.textContent.trim();
+   const m=a.textContent.match(/(\d+)\s*\/\s*100/);
+   const dim=DATA.dimensions.find(d=>d.label===label);
+   if(dim&&m)scores[dim.id]=+m[1];
+ });
+ if(!Object.keys(scores).length)Object.assign(scores,result.profile);
+ const dims=DATA.dimensions.map(d=>({...d,score:scores[d.id]??result.profile[d.id]??0})).sort((a,b)=>b.score-a.score);
+ const top=dims[0],second=dims[1],low=dims[dims.length-1];
+ const avg=Math.round(dims.reduce((s,d)=>s+d.score,0)/dims.length);
+ const sim=r=>Math.max(0,Math.round(100-DATA.dimensions.reduce((s,d)=>s+Math.abs((scores[d.id]??0)-r.profile[d.id]),0)/DATA.dimensions.length));
+ const match=sim(result);
+ const others=DATA.results.filter(r=>r.id!==result.id).map(r=>({r,s:sim(r)})).sort((a,b)=>b.s-a.s).slice(0,3);
+ const wrap=el('div','enh');
+ // hero image
+ if(ART_SRC){
+   const hero=el('div','enh-hero');
+   const img=el('img');img.src=ART_SRC;img.alt=result.title;
+   const cap=el('div','enh-hero-cap','<b>'+esc(result.title)+'</b><span>'+esc(result.descriptor)+' · 「'+esc(result.quote)+'」</span>');
+   hero.append(img,cap);wrap.append(hero);
+ }
+ // KPI + donut
+ const C=2*Math.PI*52,off=C*(1-match/100);
+ const dash=el('section','enh-card');
+ dash.innerHTML='<h2>📊 你的'+DATA.kind+'数据总览</h2>'
+  +'<div class="enh-donut"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" fill="none" stroke="rgba(128,128,128,.18)" stroke-width="14"/>'
+  +'<circle cx="64" cy="64" r="52" fill="none" stroke="var(--accent,#e86)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/></svg>'
+  +'<div><b style="font-size:34px">'+match+'%</b><div>与「'+esc(result.title)+'」画像匹配度</div>'
+  +'<div class="enh-tags"><span class="enh-tag">'+esc(top.label)+' '+top.score+'</span><span class="enh-tag">'+esc(second.label)+' '+second.score+'</span><span class="enh-tag">'+esc(result.descriptor)+'</span></div></div></div>'
+  +'<div class="enh-kpis" style="margin-top:16px">'
+  +'<div class="enh-kpi"><b>'+match+'%</b><span>画像匹配度</span></div>'
+  +'<div class="enh-kpi"><b>'+top.score+'</b><span>最高 · '+esc(top.label)+'</span></div>'
+  +'<div class="enh-kpi"><b>'+avg+'</b><span>维度平均分</span></div>'
+  +'<div class="enh-kpi"><b>'+(top.score-low.score)+'</b><span>维度落差</span></div></div>';
+ wrap.append(dash);
+ // sorted bars
+ const bars=el('section','enh-card','<h2>📈 维度排行榜（从高到低）</h2>');
+ dims.forEach((d,i)=>{
+   bars.append(el('div','enh-bar','<div class="enh-bar-row"><span>'+(i+1)+'. '+esc(d.label)+' <small>'+esc(d.low)+' → '+esc(d.high)+'</small></span><b>'+d.score+'</b></div><div class="enh-track"><div class="enh-fill" style="width:'+d.score+'%"></div></div>'));
+ });
+ wrap.append(bars);
+ // dimension cards
+ const grid=el('section','enh-card','<h2>🧭 逐维度深度解读</h2>');
+ const g=el('div','enh-grid');
+ dims.forEach(d=>{
+   const band=d.score>=67?2:d.score>=34?1:0;
+   const txt=(DATA.interp[d.id]||[])[band]||'';
+   g.append(el('div','enh-dim','<b>'+esc(d.label)+'</b><span class="n">'+d.score+'</span><div class="enh-track" style="margin-top:10px"><div class="enh-fill" style="width:'+d.score+'%"></div></div><p>'+esc(txt)+'</p>'));
+ });
+ grid.append(g);wrap.append(grid);
+ // deep detail
+ const deep=el('section','enh-card enh-deep','<h2>🔍 深度解读：'+esc(result.title)+'</h2>'
+  +'<p>'+esc(result.summary)+'</p>'
+  +'<p style="margin-top:12px">你的画像里最突出的是<b>'+esc(top.label)+'（'+top.score+'分）</b>和<b>'+esc(second.label)+'（'+second.score+'分）</b>，这决定了你给人的第一印象；相对低调的是<b>'+esc(low.label)+'（'+low.score+'分）</b>，它不是缺点，而是你容易忽略、补上后提升最明显的一块。维度落差 '+(top.score-low.score)+' 分，说明你的风格鲜明、不容易被替代，扬长避短比全面补课更适合你。</p>');
+ wrap.append(deep);
+ // scenes
+ const scenes=el('section','enh-card','<h2>🎬 三个典型场景</h2>');
+ DATA.scenes.forEach(s=>scenes.append(el('div','enh-scene','<b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p>')));
+ wrap.append(scenes);
+ // second face
+ const secondFace=el('section','enh-card','<h2>🪞 你的第二面（接近的其他结果）</h2>');
+ others.forEach(o=>{
+   secondFace.append(el('div','enh-bar','<div class="enh-bar-row"><span>'+esc(o.r.title)+' <small>'+esc(o.r.descriptor)+'</small></span><b>'+o.s+'%</b></div><div class="enh-track"><div class="enh-fill" style="width:'+o.s+'%"></div></div>'));
+ });
+ secondFace.append(el('p','','<small>接近度越高，说明你身上也藏着这一面的影子，状态不同时可能会切换。</small>'));
+ wrap.append(secondFace);
+ // plan
+ const plan=el('section','enh-card','<h2>🗓️ 7天行动计划</h2>');
+ const ul=el('ul','enh-plan');
+ DATA.plan.forEach((p,i)=>ul.append(el('li','','<i>'+(i+1)+'</i><span>'+esc(p)+'</span>')));
+ plan.append(ul);wrap.append(plan);
+ const chart=document.querySelector('.report-chart');
+ if(chart)chart.after(wrap);else titleEl.closest('.screen')?.append(wrap);
+}
+new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
+enhance();
+})();
+</script>
 </body>
 </html>
